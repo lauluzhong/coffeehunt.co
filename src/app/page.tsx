@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { getProducts, getProductsByCategory, getProductsUnderPrice } from '@/lib/products';
 import { getSortedByTrending } from '@/lib/trending';
 import { getConfig } from '@/lib/products';
@@ -19,34 +20,50 @@ export default function HomePage() {
   return (
     <>
       {/* ============ HERO ============ */}
-      <section className="py-20 md:py-28 lg:py-36 hero-glow">
-        <div className="section-container relative z-10">
-          <div className="max-w-3xl">
+      <section className="relative pt-24 pb-20 md:pt-36 md:pb-32 lg:pt-48 lg:pb-40 hero-glow overflow-hidden">
+
+        {/* Asymmetrical Background Image with Fade Mask */}
+        <div className="absolute inset-y-0 right-0 w-full md:w-[60%] lg:w-[55%] z-0 opacity-40 md:opacity-100 mix-blend-luminosity hero-image-mask pointer-events-none">
+          <Image
+            src="/images/products/eureka-mignon-notte.jpg"
+            alt="Eureka Mignon Notte"
+            fill
+            className="object-cover object-center"
+            priority
+          />
+        </div>
+
+        <div className="section-container relative z-10 w-full flex flex-col md:flex-row items-center justify-between">
+
+          <div className="max-w-2xl w-full md:w-[60%] pt-10 md:pt-0">
             <p
-              className="text-xs md:text-sm tracking-[0.3em] uppercase mb-4 md:mb-6 font-medium"
+              className="text-xs md:text-sm tracking-[0.3em] font-medium uppercase mb-6"
               style={{ color: 'var(--accent-muted)' }}
             >
               Discover · Compare · Brew
             </p>
+
+            {/* Massive editorial typography */}
             <h1
-              className="text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[1.05] tracking-tight mb-6"
+              className="text-6xl md:text-8xl lg:text-[7.5rem] font-bold editorial-heading mb-8"
               style={{ color: 'var(--text-primary)' }}
             >
-              Find your
-              <br />
+              Find your<br />
               <span className="gradient-text">perfect brew</span>
             </h1>
+
             <p
-              className="text-base md:text-lg max-w-lg leading-relaxed mb-8"
+              className="text-lg md:text-xl max-w-lg leading-relaxed mb-10"
               style={{ color: 'var(--text-secondary)' }}
             >
               Curated reviews and comparisons of espresso machines and grinders.
               No fluff, just honest recommendations.
             </p>
-            <div className="flex flex-wrap gap-3">
+
+            <div className="flex flex-wrap gap-4">
               <Link
                 href="/trending"
-                className="inline-flex items-center gap-2 font-bold px-7 py-3.5 rounded-xl text-sm transition-all hover:brightness-110 hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex items-center gap-2 font-bold px-8 py-4 rounded-full text-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
                 style={{ backgroundColor: 'var(--accent)', color: 'var(--bg)' }}
               >
                 View Trending
@@ -57,11 +74,11 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/buying-guides"
-                className="inline-flex items-center gap-2 font-semibold px-7 py-3.5 rounded-xl text-sm transition-all hover:opacity-80"
+                className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-full text-sm transition-all hover:opacity-80"
                 style={{
                   color: 'var(--text-primary)',
                   border: '1px solid var(--border-strong)',
-                  backgroundColor: 'var(--bg-card)',
+                  backgroundColor: 'transparent',
                 }}
               >
                 Buying Guides
