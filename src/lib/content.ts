@@ -22,6 +22,7 @@ export function getBlogPosts(): BlogPost[] {
             date: data.date || '',
             category: data.category || 'guide',
             readTime: data.readTime || '5 min read',
+            author: data.author || 'Jamie Lau',
             content,
         };
     }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

@@ -129,27 +129,55 @@ export default function HomePage() {
               title="Best Under"
               subtitle="Great picks at every price point"
             />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {config.priceBuckets.map((bucket) => {
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {config.priceBuckets.map((bucket, idx) => {
                 const count = getProductsUnderPrice(bucket).length;
+                const taglines = [
+                  'Budget-friendly gems',
+                  'Sweet spot for quality',
+                  'Premium without the premium',
+                ];
                 return (
                   <Link key={bucket} href={`/best-under/${bucket}`}>
                     <div
-                      className="rounded-2xl p-6 md:p-8 card-hover group"
+                      className="rounded-2xl p-6 md:p-8 card-hover group relative overflow-hidden"
                       style={{
                         backgroundColor: 'var(--bg-card)',
                         border: '1px solid var(--border)',
                       }}
                     >
+                      <div
+                        className="absolute top-0 left-0 w-full h-1 rounded-t-2xl"
+                        style={{
+                          background: 'linear-gradient(90deg, var(--accent), var(--accent-warm))',
+                          opacity: 0.6 + idx * 0.2,
+                        }}
+                      />
                       <p
-                        className="text-2xl md:text-3xl font-extrabold group-hover:opacity-70 transition-opacity"
+                        className="text-[10px] tracking-widest uppercase mb-3 font-bold"
+                        style={{ color: 'var(--accent-muted)' }}
+                      >
+                        {taglines[idx] || ''}
+                      </p>
+                      <p
+                        className="text-3xl md:text-4xl font-extrabold group-hover:opacity-70 transition-opacity tracking-tight"
                         style={{ color: 'var(--text-primary)' }}
                       >
-                        Under RM {bucket.toLocaleString()}
+                        RM {bucket.toLocaleString()}
                       </p>
-                      <p className="text-sm mt-2" style={{ color: 'var(--text-secondary)' }}>
-                        {count} {count === 1 ? 'product' : 'products'} available
+                      <p className="text-sm mt-2 mb-4" style={{ color: 'var(--text-secondary)' }}>
+                        {count} {count === 1 ? 'product' : 'products'} to explore
                       </p>
+                      <span
+                        className="text-xs font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1"
+                        style={{ color: 'var(--accent)' }}
+                      >
+                        Browse picks
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </span>
                     </div>
                   </Link>
                 );
@@ -200,21 +228,34 @@ export default function HomePage() {
                         border: '1px solid var(--border)',
                       }}
                     >
-                      <p
-                        className="text-[10px] tracking-widest uppercase mb-2 font-medium"
-                        style={{ color: 'var(--accent-muted)' }}
-                      >
-                        {post.category} · {post.readTime}
-                      </p>
+                      <div className="flex items-center gap-2 mb-3">
+                        <span
+                          className="text-[10px] tracking-widest uppercase font-bold px-2 py-0.5 rounded-full"
+                          style={{
+                            backgroundColor: post.category === 'comparison'
+                              ? 'color-mix(in srgb, var(--accent) 15%, transparent)'
+                              : 'color-mix(in srgb, var(--accent-muted) 15%, transparent)',
+                            color: 'var(--accent)',
+                          }}
+                        >
+                          {post.category === 'comparison' ? 'Comparison' : 'Guide'}
+                        </span>
+                        <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                          {post.readTime}
+                        </span>
+                      </div>
                       <h3
                         className="text-base font-bold mb-2 group-hover:opacity-70 transition-opacity"
                         style={{ color: 'var(--text-primary)' }}
                       >
                         {post.title}
                       </h3>
-                      <p className="text-sm line-clamp-2" style={{ color: 'var(--text-secondary)' }}>
+                      <p className="text-sm line-clamp-2 mb-3" style={{ color: 'var(--text-secondary)' }}>
                         {post.description}
                       </p>
+                      <span className="text-xs font-medium" style={{ color: 'var(--text-primary)' }}>
+                        {post.author}
+                      </span>
                     </div>
                   </Link>
                 ))}
@@ -229,7 +270,7 @@ export default function HomePage() {
             )}
             <div className="mt-6">
               <Link
-                href="/buying-guides"
+                href="/guides"
                 className="text-sm font-medium transition-colors hover:opacity-70"
                 style={{ color: 'var(--accent)' }}
               >

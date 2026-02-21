@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 interface SectionHeadingProps {
@@ -9,13 +10,17 @@ interface SectionHeadingProps {
 }
 
 export default function SectionHeading({ title, subtitle, className = '' }: SectionHeadingProps) {
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => { setMounted(true); }, []);
+
     return (
         <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={mounted ? { opacity: 0, y: 10 } : false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
             className={`mb-6 md:mb-8 ${className}`}
+            style={!mounted ? { opacity: 1 } : undefined}
         >
             <h2
                 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight"

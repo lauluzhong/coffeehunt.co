@@ -19,6 +19,7 @@ export interface BlogPost {
     date: string;
     category: string;
     readTime: string;
+    author: string;
     content: string;
 }
 

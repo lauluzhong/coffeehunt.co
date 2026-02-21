@@ -71,7 +71,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <Header />
-          <main className="min-h-screen">{children}</main>
+          <main className="min-h-screen ambient-glow">{children}</main>
           <Footer />
           <MobileBottomNav />
         </ThemeProvider>

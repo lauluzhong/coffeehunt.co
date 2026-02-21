@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
@@ -12,12 +13,16 @@ interface CategoryCardProps {
 }
 
 export default function CategoryCard({ slug, name, description, productCount, index = 0 }: CategoryCardProps) {
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => { setMounted(true); }, []);
+
     return (
         <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={mounted ? { opacity: 0, y: 15 } : false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: index * 0.1 }}
+            style={!mounted ? { opacity: 1 } : undefined}
         >
             <Link href={`/${slug}`}>
                 <div

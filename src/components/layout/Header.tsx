@@ -9,8 +9,7 @@ const navLinks = [
     { href: '/trending', label: 'Trending' },
     { href: '/espresso-machines', label: 'Espresso Machines' },
     { href: '/grinders', label: 'Grinders' },
-    { href: '/buying-guides', label: 'Guides' },
-    { href: '/comparisons', label: 'Compare' },
+    { href: '/guides', label: 'Guides' },
 ];
 
 export default function Header() {

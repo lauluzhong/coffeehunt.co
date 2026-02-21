@@ -32,42 +32,48 @@ export default function BlogPostPage({ params }: Props) {
                     <div className="mb-8 text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                         <a href="/" className="transition-colors hover:opacity-70" style={{ color: 'var(--text-secondary)' }}>Home</a>
                         <span className="mx-2">/</span>
-                        <a href={post.category === 'comparison' ? '/comparisons' : '/buying-guides'} className="transition-colors hover:opacity-70" style={{ color: 'var(--text-secondary)' }}>
-                            {post.category === 'comparison' ? 'Comparisons' : 'Buying Guides'}
+                        <a href="/guides" className="transition-colors hover:opacity-70" style={{ color: 'var(--text-secondary)' }}>
+                            Guides & Comparisons
                         </a>
                         <span className="mx-2">/</span>
                         <span style={{ color: 'var(--text-primary)' }}>{post.title}</span>
                     </div>
 
                     {/* Post Header */}
-                    <div className="mb-12 hero-glow relative">
+                    <div className="mb-12 relative">
                         <p
-                            className="text-xs tracking-widest uppercase mb-4 font-bold relative z-10"
+                            className="text-xs tracking-widest uppercase mb-4 font-bold"
                             style={{ color: 'var(--accent-muted)' }}
                         >
                             {post.category} · {post.readTime}
                         </p>
                         <h1
-                            className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 tracking-tight relative z-10"
+                            className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 tracking-tight"
                             style={{ color: 'var(--text-primary)' }}
                         >
                             {post.title}
                         </h1>
                         <p
-                            className="text-lg md:text-xl max-w-2xl leading-relaxed relative z-10"
+                            className="text-lg md:text-xl max-w-2xl leading-relaxed"
                             style={{ color: 'var(--text-secondary)' }}
                         >
                             {post.description}
                         </p>
                         <div
-                            className="mt-6 text-sm font-medium relative z-10 block"
-                            style={{ color: 'var(--text-muted)', borderTop: '1px solid var(--border)', paddingTop: '1rem' }}
+                            className="mt-6 flex items-center gap-4 text-sm font-medium"
+                            style={{ borderTop: '1px solid var(--border)', paddingTop: '1rem' }}
                         >
-                            Published: {new Date(post.date).toLocaleDateString('en-US', {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric',
-                            })}
+                            <span style={{ color: 'var(--text-primary)' }}>
+                                {post.author}
+                            </span>
+                            <span style={{ color: 'var(--text-muted)' }}>·</span>
+                            <span style={{ color: 'var(--text-muted)' }}>
+                                {new Date(post.date).toLocaleDateString('en-US', {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric',
+                                })}
+                            </span>
                         </div>
                     </div>
 
@@ -105,26 +111,58 @@ export default function BlogPostPage({ params }: Props) {
 }
 
 function formatContent(content: string): string {
-    // Basic markdown-to-HTML conversion for MDX content
     return content
         .split('\n\n')
         .map((block) => {
             const trimmed = block.trim();
+            if (trimmed.length === 0) return '';
+
+            // Headings
             if (trimmed.startsWith('### ')) {
-                return `<h3>${trimmed.slice(4)}</h3>`;
+                return `<h3>${applyInlineFormatting(trimmed.slice(4))}</h3>`;
             }
             if (trimmed.startsWith('## ')) {
-                return `<h2>${trimmed.slice(3)}</h2>`;
+                return `<h2>${applyInlineFormatting(trimmed.slice(3))}</h2>`;
             }
             if (trimmed.startsWith('# ')) {
-                return `<h1>${trimmed.slice(2)}</h1>`;
+                return `<h1>${applyInlineFormatting(trimmed.slice(2))}</h1>`;
             }
+
+            // Images: ![alt](src)
+            const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+            if (imgMatch) {
+                return `<figure><img src="${imgMatch[2]}" alt="${imgMatch[1]}" loading="lazy" style="width:100%;border-radius:16px;border:1px solid var(--border);" />${imgMatch[1] ? `<figcaption style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">${imgMatch[1]}</figcaption>` : ''}</figure>`;
+            }
+
+            // Unordered list
             if (trimmed.startsWith('- ')) {
-                const items = trimmed.split('\n').map((line) => `<li>${line.replace(/^- /, '')}</li>`).join('');
+                const items = trimmed.split('\n').map((line) => {
+                    const content = line.replace(/^- /, '');
+                    return `<li>${applyInlineFormatting(content)}</li>`;
+                }).join('');
                 return `<ul>${items}</ul>`;
             }
-            if (trimmed.length === 0) return '';
-            return `<p>${trimmed.replace(/\n/g, '<br />')}</p>`;
+
+            // Regular paragraph (may contain inline images)
+            // Check for inline images within paragraphs
+            let processed = trimmed.replace(/\n/g, '<br />');
+            processed = applyInlineFormatting(processed);
+            // Handle inline images
+            processed = processed.replace(
+                /!\[([^\]]*)\]\(([^)]+)\)/g,
+                '<img src="$2" alt="$1" loading="lazy" style="width:100%;border-radius:16px;border:1px solid var(--border);margin:1rem 0;" />'
+            );
+            return `<p>${processed}</p>`;
         })
         .join('\n');
+}
+
+function applyInlineFormatting(text: string): string {
+    // Bold: **text**
+    let result = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    // Italic: *text* (but not inside **)
+    result = result.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>');
+    // Links: [text](url)
+    result = result.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:var(--accent);">$1</a>');
+    return result;
 }
