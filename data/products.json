@@ -1,0 +1,242 @@
+[
+    {
+        "slug": "breville-barista-express",
+        "name": "Breville Barista Express",
+        "category": "espresso-machines",
+        "brand": "Breville",
+        "price_estimate_rm": 3199,
+        "rating": 4.6,
+        "review_count_estimate": 12500,
+        "image": "/images/products/breville-barista-express.jpg",
+        "short_description": "A popular all-in-one espresso machine with built-in grinder, typically ranging around RM 3,199.",
+        "specs": {
+            "Pump Pressure": "15 bar",
+            "Grinder": "Built-in conical burr",
+            "Water Tank": "2L",
+            "Dimensions": "33 x 31 x 40 cm",
+            "Weight": "10.4 kg"
+        },
+        "features": [
+            "Integrated conical burr grinder",
+            "Digital temperature control",
+            "Micro-foam milk texturing",
+            "Pre-infusion function"
+        ]
+    },
+    {
+        "slug": "delonghi-magnifica-s",
+        "name": "De'Longhi Magnifica S",
+        "category": "espresso-machines",
+        "brand": "De'Longhi",
+        "price_estimate_rm": 2499,
+        "rating": 4.4,
+        "review_count_estimate": 8900,
+        "image": "/images/products/delonghi-magnifica-s.jpg",
+        "short_description": "A compact super-automatic espresso machine with one-touch brewing, typically ranging around RM 2,499.",
+        "specs": {
+            "Pump Pressure": "15 bar",
+            "Grinder": "Built-in steel burr",
+            "Water Tank": "1.8L",
+            "Dimensions": "24 x 43 x 35 cm",
+            "Weight": "9.5 kg"
+        },
+        "features": [
+            "One-touch brewing system",
+            "Adjustable coffee strength",
+            "Manual steam wand",
+            "Compact design"
+        ]
+    },
+    {
+        "slug": "gaggia-classic-pro",
+        "name": "Gaggia Classic Pro",
+        "category": "espresso-machines",
+        "brand": "Gaggia",
+        "price_estimate_rm": 3690,
+        "rating": 4.5,
+        "review_count_estimate": 6200,
+        "image": "/images/products/gaggia-classic-pro.jpg",
+        "short_description": "A semi-automatic espresso machine favored by enthusiasts, typically ranging around RM 3,690.",
+        "specs": {
+            "Pump Pressure": "15 bar",
+            "Boiler": "Stainless steel",
+            "Water Tank": "2.1L",
+            "Dimensions": "23 x 38 x 24 cm",
+            "Weight": "8 kg"
+        },
+        "features": [
+            "Commercial-style group head",
+            "Professional steam wand",
+            "Solenoid valve for dry puck",
+            "Three-way solenoid valve"
+        ]
+    },
+    {
+        "slug": "rancilio-silvia-v6",
+        "name": "Rancilio Silvia V6",
+        "category": "espresso-machines",
+        "brand": "Rancilio",
+        "price_estimate_rm": 3800,
+        "rating": 4.7,
+        "review_count_estimate": 4100,
+        "image": "/images/products/rancilio-silvia-v6.jpg",
+        "short_description": "A prosumer-grade single boiler machine known for its build quality, typically ranging around RM 3,800.",
+        "specs": {
+            "Pump Pressure": "15 bar",
+            "Boiler": "Marine brass",
+            "Water Tank": "2.5L",
+            "Dimensions": "23 x 29 x 34 cm",
+            "Weight": "14 kg"
+        },
+        "features": [
+            "Iron frame construction",
+            "Commercial group head",
+            "Articulating steam wand",
+            "Ergonomic portafilter"
+        ]
+    },
+    {
+        "slug": "flair-espresso-pro-2",
+        "name": "Flair Espresso Pro 2",
+        "category": "espresso-machines",
+        "brand": "Flair",
+        "price_estimate_rm": 1976,
+        "rating": 4.3,
+        "review_count_estimate": 3200,
+        "image": "/images/products/flair-espresso-pro-2.jpg",
+        "short_description": "A manual lever espresso maker for hands-on brewing, typically ranging around RM 1,976.",
+        "specs": {
+            "Pressure": "6-9 bar manual",
+            "Portafilter": "Bottomless",
+            "Material": "Stainless steel",
+            "Dimensions": "18 x 18 x 28 cm",
+            "Weight": "3.5 kg"
+        },
+        "features": [
+            "Full manual pressure control",
+            "No electricity needed",
+            "Pressure gauge included",
+            "Travel-friendly design"
+        ]
+    },
+    {
+        "slug": "lelit-anna-pl41tem",
+        "name": "Lelit Anna PL41TEM",
+        "category": "espresso-machines",
+        "brand": "Lelit",
+        "price_estimate_rm": 4481,
+        "rating": 4.4,
+        "review_count_estimate": 2800,
+        "image": "/images/products/lelit-anna-pl41tem.jpg",
+        "short_description": "An Italian-made compact machine with PID temperature control, typically ranging around RM 4,481.",
+        "specs": {
+            "Pump Pressure": "15 bar",
+            "Boiler": "Brass with PID",
+            "Water Tank": "2.7L",
+            "Dimensions": "21 x 35 x 31 cm",
+            "Weight": "8.5 kg"
+        },
+        "features": [
+            "PID temperature controller",
+            "57mm commercial group",
+            "Italian-made build quality",
+            "Compact footprint"
+        ]
+    },
+    {
+        "slug": "baratza-encore-esp",
+        "name": "Baratza Encore ESP",
+        "category": "grinders",
+        "brand": "Baratza",
+        "price_estimate_rm": 1318,
+        "rating": 4.5,
+        "review_count_estimate": 9500,
+        "image": "/images/products/baratza-encore-esp.jpg",
+        "short_description": "A reliable entry-level burr grinder designed for espresso, typically ranging around RM 1,318.",
+        "specs": {
+            "Burr Type": "40mm conical steel",
+            "Grind Settings": "20 steps",
+            "Hopper Capacity": "227g",
+            "Dimensions": "12 x 16 x 35 cm",
+            "Weight": "3.2 kg"
+        },
+        "features": [
+            "Espresso-tuned grind range",
+            "DC motor for quiet operation",
+            "Easy maintenance design",
+            "Consistent grind size"
+        ]
+    },
+    {
+        "slug": "eureka-mignon-notte",
+        "name": "Eureka Mignon Notte",
+        "category": "grinders",
+        "brand": "Eureka",
+        "price_estimate_rm": 1349,
+        "rating": 4.6,
+        "review_count_estimate": 5400,
+        "image": "/images/products/eureka-mignon-notte.jpg",
+        "short_description": "A quiet and compact Italian grinder for espresso, typically ranging around RM 1,349.",
+        "specs": {
+            "Burr Type": "50mm flat steel",
+            "Grind Adjustment": "Stepless",
+            "Hopper Capacity": "300g",
+            "Dimensions": "12 x 18 x 35 cm",
+            "Weight": "4.8 kg"
+        },
+        "features": [
+            "ACE anti-clump system",
+            "Ultra-quiet operation",
+            "Stepless micro-adjustment",
+            "Touch screen controls"
+        ]
+    },
+    {
+        "slug": "1zpresso-jx-pro",
+        "name": "1Zpresso JX-Pro",
+        "category": "grinders",
+        "brand": "1Zpresso",
+        "price_estimate_rm": 599,
+        "rating": 4.7,
+        "review_count_estimate": 7800,
+        "image": "/images/products/1zpresso-jx-pro.jpg",
+        "short_description": "A high-performance manual grinder excellent for espresso, typically ranging around RM 599.",
+        "specs": {
+            "Burr Type": "48mm conical steel",
+            "Grind Settings": "200+ clicks",
+            "Capacity": "30-35g",
+            "Dimensions": "5.5 x 5.5 x 19 cm",
+            "Weight": "0.68 kg"
+        },
+        "features": [
+            "External grind adjustment",
+            "Espresso to French press range",
+            "Premium build quality",
+            "Travel-ready with case"
+        ]
+    },
+    {
+        "slug": "niche-zero",
+        "name": "Niche Zero",
+        "category": "grinders",
+        "brand": "Niche",
+        "price_estimate_rm": 4200,
+        "rating": 4.8,
+        "review_count_estimate": 6100,
+        "image": "/images/products/niche-zero.jpg",
+        "short_description": "A zero-retention single-dose grinder loved by home baristas, typically ranging around RM 4,200.",
+        "specs": {
+            "Burr Type": "63mm conical Mazzer",
+            "Grind Adjustment": "Stepless",
+            "Motor": "Direct drive",
+            "Dimensions": "12 x 21 x 32 cm",
+            "Weight": "7.2 kg"
+        },
+        "features": [
+            "Zero retention design",
+            "Single dose workflow",
+            "Whisper quiet motor",
+            "All grind sizes in one"
+        ]
+    }
+]

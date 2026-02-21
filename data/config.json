@@ -1,0 +1,26 @@
+{
+    "site": {
+        "name": "coffeehunt",
+        "title": "CoffeeHunt — Discover Your Perfect Coffee Setup",
+        "description": "Your guide to finding the best espresso machines, grinders, and coffee gear. Honest reviews, comparisons, and buying guides.",
+        "domain": "coffeehunt.co",
+        "url": "https://coffeehunt.co"
+    },
+    "priceBuckets": [
+        800,
+        2000,
+        4000
+    ],
+    "categories": [
+        {
+            "slug": "espresso-machines",
+            "name": "Espresso Machines",
+            "description": "From manual levers to super-automatics"
+        },
+        {
+            "slug": "grinders",
+            "name": "Grinders",
+            "description": "Burr grinders for every budget"
+        }
+    ]
+}
