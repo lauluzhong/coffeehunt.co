@@ -32,9 +32,13 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
                             className="aspect-[4/3] flex items-center justify-center relative overflow-hidden"
                             style={{ backgroundColor: 'var(--bg-hover)' }}
                         >
-                            <div className="text-4xl opacity-20">☕</div>
+                            {product.image ? (
+                                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                            ) : (
+                                <div className="text-4xl opacity-20">☕</div>
+                            )}
                             <div
-                                className="absolute top-3 right-3 backdrop-blur-sm px-2.5 py-1 rounded-lg"
+                                className="absolute top-3 right-3 backdrop-blur-sm px-2.5 py-1 rounded-lg z-10"
                                 style={{ backgroundColor: 'color-mix(in srgb, var(--bg) 80%, transparent)' }}
                             >
                                 <span className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>
@@ -91,10 +95,14 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
                     >
                         {/* Thumbnail */}
                         <div
-                            className="w-20 h-20 rounded-lg flex items-center justify-center flex-shrink-0"
+                            className="w-20 h-20 rounded-lg flex items-center justify-center flex-shrink-0 relative overflow-hidden"
                             style={{ backgroundColor: 'var(--bg-hover)' }}
                         >
-                            <span className="text-2xl opacity-20">☕</span>
+                            {product.image ? (
+                                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                            ) : (
+                                <span className="text-2xl opacity-20">☕</span>
+                            )}
                         </div>
 
                         {/* Info */}

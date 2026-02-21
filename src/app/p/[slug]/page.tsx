@@ -5,7 +5,6 @@ import Sidebar from '@/components/layout/Sidebar';
 import AffiliateButton from '@/components/ui/AffiliateButton';
 import StickyCtaBar from '@/components/ui/StickyCtaBar';
 import Accordion from '@/components/ui/Accordion';
-import AdSlot from '@/components/ui/AdSlot';
 
 interface Props {
     params: { slug: string };
@@ -71,10 +70,14 @@ export default function ProductPage({ params }: Props) {
                             {/* Image */}
                             <div className="w-full md:w-[400px] flex-shrink-0">
                                 <div
-                                    className="aspect-square rounded-2xl flex items-center justify-center card-hover"
+                                    className="aspect-square rounded-2xl flex items-center justify-center card-hover relative overflow-hidden"
                                     style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border)' }}
                                 >
-                                    <span className="text-6xl opacity-20">☕</span>
+                                    {product.image ? (
+                                        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                                    ) : (
+                                        <span className="text-6xl opacity-20">☕</span>
+                                    )}
                                 </div>
                             </div>
 
@@ -115,10 +118,6 @@ export default function ProductPage({ params }: Props) {
                             </div>
                         </div>
 
-                        {/* Mobile inline ad */}
-                        <div className="md:hidden mb-8">
-                            <AdSlot variant="inline" />
-                        </div>
 
                         <div className="section-divider" />
 
@@ -181,8 +180,6 @@ export default function ProductPage({ params }: Props) {
                             <Accordion items={faqItems} />
                         </section>
                     </div>
-
-                    <Sidebar />
                 </div>
             </div>
 

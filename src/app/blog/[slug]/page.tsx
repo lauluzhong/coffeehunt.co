@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getBlogPostBySlug, getBlogSlugs } from '@/lib/content';
-import Sidebar from '@/components/layout/Sidebar';
+
 
 interface Props {
     params: { slug: string };
@@ -97,8 +97,6 @@ export default function BlogPostPage({ params }: Props) {
                         <div dangerouslySetInnerHTML={{ __html: formatContent(post.content) }} />
                     </article>
                 </div>
-
-                <Sidebar />
             </div>
 
             <div className="h-20 md:h-0" />
