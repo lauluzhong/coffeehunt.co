@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProductBySlug, getProductSlugs, formatPrice, getAffiliateLinkData } from '@/lib/products';
-import Sidebar from '@/components/layout/Sidebar';
+
 import AffiliateButton from '@/components/ui/AffiliateButton';
 import StickyCtaBar from '@/components/ui/StickyCtaBar';
 import Accordion from '@/components/ui/Accordion';

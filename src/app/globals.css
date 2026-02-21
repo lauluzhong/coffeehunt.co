@@ -112,47 +112,22 @@
     margin: 3rem 0;
   }
 
-  /* Warm asymmetrical glow behind hero */
+  /* Warm glow behind hero */
   .hero-glow {
     position: relative;
-    overflow: hidden;
-    /* Prevent massive glow from causing horizontal scroll */
   }
 
   .hero-glow::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 60%;
-    height: 100%;
-    /* Massive, soft, asymmetrical glow fading into the background */
-    background: radial-gradient(circle at 0% 0%, var(--glow) 0%, transparent 60%);
+    top: 50%;
+    left: 20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--glow), transparent 70%);
+    transform: translate(-50%, -50%);
     pointer-events: none;
     z-index: 0;
-  }
-
-  .dark .hero-glow::before {
-    /* Slightly stronger glow for dark mode to match high-contrast inspiration */
-    background: radial-gradient(circle at 10% 10%, rgba(212, 197, 169, 0.08) 0%, transparent 65%);
-  }
-
-  /* Image fade-out mask to blend seamlessly into background */
-  .hero-image-mask {
-    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-  }
-
-  /* Reverse mask for layout flexibility */
-  .hero-image-mask-rev {
-    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
-  }
-
-  /* Vertical fade for bottom edge (e.g., blending into next section) */
-  .hero-image-mask-bottom {
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
   }
 
   .mobile-carousel {
@@ -173,13 +148,5 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-
-  /* Premium editorial typography for hero section */
-  .editorial-heading {
-    letter-spacing: -0.04em;
-    /* Tighter tracking like Akihiko™ example */
-    line-height: 0.95;
-    /* Very tight leading */
   }
 }
